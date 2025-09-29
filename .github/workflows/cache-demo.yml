@@ -1,0 +1,23 @@
+name: Dependency Caching Demo
+
+on:
+  workflow_dispatch: # Manual trigger for testing
+
+jobs:
+  cache-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-caeb989
+
+      - name: prime-cache-caeb989
+        run: |
+          echo "Cache result: ${{ steps.cache-step.outputs.cache-hit }}"
